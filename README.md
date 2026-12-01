@@ -7,7 +7,7 @@ Built using https://thingstodoapi.com/
 
 Press the center button to cure boredom
 
-<img width="535" height="865" alt="image" src="https://github.com/user-attachments/assets/e0a48922-ced8-4b68-a643-db80bfa8a30f" />
+<img width="463" height="906" alt="image" src="https://github.com/user-attachments/assets/9a164368-8815-43aa-b892-8141563c3803" />
 
 Brings up a list of events occurring nearby that you can attend
 

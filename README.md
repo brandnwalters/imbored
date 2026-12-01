@@ -12,6 +12,7 @@ Press the center button to cure boredom
 Brings up a list of events occurring nearby that you can attend
 
 Additional Features: 
+
 <img width="558" height="861" alt="image" src="https://github.com/user-attachments/assets/e8dee100-58a0-4a69-afe5-daeae0af667a" />
 
 Changing City (API only supports SF for now)

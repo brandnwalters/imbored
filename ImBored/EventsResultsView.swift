@@ -7,52 +7,50 @@
 
 import SwiftUI
 
-import SwiftUI
-
 struct EventResultsView: View {
     let events: [Event]
 
     var body: some View {
-        ScrollView {
-            VStack(spacing: 20) {
-                ForEach(events) { event in
-                    EventCard(event: event)
-                }
+        List {
+            ForEach(events) { event in
+                EventRow(event: event)
             }
-            .padding(20)
         }
-        .background(Color.gray.opacity(0.1))
+        .listStyle(.plain)
     }
 }
 
-struct EventCard: View {
+struct EventRow: View {
     let event: Event
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 10) {
             Text(event.title)
-                .font(.title3)
-                .bold()
+                .font(.headline)
 
-            Text(event.category.capitalized)
-                .font(.caption)
-                .foregroundStyle(.orange)
+            HStack {
+                Text(event.category.capitalized)
+
+                if let city = event.venue?.city {
+                    Text("·")
+                    Text(city)
+                }
+            }
+            .font(.subheadline)
+            .foregroundStyle(.secondary)
 
             if let venueName = event.venue?.name {
-                Label(venueName, systemImage: "mappin.and.ellipse")
+                Text(venueName)
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
             }
 
             if let summary = event.summary {
                 Text(summary)
+                    .font(.subheadline)
                     .foregroundStyle(.secondary)
-                    .lineSpacing(4)
+                    .lineSpacing(3)
             }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(20)
-        .background(.background)
-        .cornerRadius(16)
+        .padding(.vertical, 16)
     }
 }

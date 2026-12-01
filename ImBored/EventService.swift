@@ -16,13 +16,13 @@ class EventService {
             string: "https://api.thingstodoapi.com/v1/search"
         )!
 
-        var queryItems = [
+        components.queryItems = [
             URLQueryItem(name: "place", value: city),
             URLQueryItem(name: "limit", value: "10")
         ]
 
         if category != "All" {
-            queryItems.append(
+            components.queryItems?.append(
                 URLQueryItem(
                     name: "category",
                     value: category.lowercased()
@@ -30,27 +30,10 @@ class EventService {
             )
         }
 
-        components.queryItems = queryItems
-
-        guard let url = components.url else {
-            throw URLError(.badURL)
-        }
-
-        let (data, response) = try await URLSession.shared.data(
-            from: url
-        )
-
-        guard let httpResponse = response as? HTTPURLResponse,
-              (200...299).contains(httpResponse.statusCode) else {
-            throw URLError(.badServerResponse)
-        }
+        let url = components.url!
+        let (data, _) = try await URLSession.shared.data(from: url)
 
         let decoder = JSONDecoder()
-        decoder.keyDecodingStrategy = .convertFromSnakeCase
-
-        return try decoder.decode(
-            EventSearchResponse.self,
-            from: data
-        )
+        return try decoder.decode(EventSearchResponse.self, from: data)
     }
 }

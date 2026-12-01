@@ -55,19 +55,13 @@ struct ContentView: View {
                         }
                     } label: {
                         Text(isLoading ? "Searching..." : "I'm Bored.")
-                            .font(.largeTitle.bold())
-                            .padding(.horizontal, 40)
-                            .padding(.vertical, 24)
+                            .font(.largeTitle)
+                            .bold()
+                            .padding(24)
                     }
                     .buttonStyle(.borderedProminent)
                     .tint(.orange)
-                    .clipShape(Capsule())
-                    .foregroundStyle(.white)
                     .disabled(isLoading)
-                    .buttonStyle(.borderedProminent)
-                    .tint(.orange)
-                    .clipShape(Capsule())
-                    .foregroundStyle(.white)
 
                     Spacer()
 
@@ -86,9 +80,8 @@ struct ContentView: View {
                                 Text(category)
                             }
                         }
-                        .tint(.black)
                         .pickerStyle(.menu)
-                        .fixedSize()
+                        .tint(.black)
                     }
                 }
                 .padding(25)

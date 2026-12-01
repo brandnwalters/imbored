@@ -16,7 +16,6 @@ struct Event: Codable, Identifiable {
     let id: String
     let title: String
     let category: String
-    let startsAt: String?
     let summary: String?
     let venue: EventVenue?
 }
